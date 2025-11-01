@@ -1,4 +1,4 @@
-﻿# ESP32 ST7789 + SD Card Demo
+# ESP32 ST7789 + SD Card Demo
 
 基于ESP-IDF的ST7789显示屏和SD卡硬件测试程序。
 
