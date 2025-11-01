@@ -1,0 +1,6 @@
+# Disable ccache to avoid path issues
+CONFIG_CCACHE_ENABLE=n
+
+# Legacy blink config (not used)
+CONFIG_BLINK_LED_GPIO=y
+CONFIG_BLINK_GPIO=8
