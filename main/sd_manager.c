@@ -37,7 +37,8 @@ esp_err_t sd_manager_init(sd_manager_t *manager, const sd_manager_config_t *conf
     // SPI总线配置
     sdmmc_host_t host = SDSPI_HOST_DEFAULT();
     host.slot = config->spi_host;
-    host.max_freq_khz = SDMMC_FREQ_DEFAULT;  // 使用默认频率（20MHz）
+    // 使用较低的频率以提高兼容性（10MHz）
+    host.max_freq_khz = 10000;
 
     spi_bus_config_t bus_cfg = {
         .mosi_io_num = config->mosi_pin,
