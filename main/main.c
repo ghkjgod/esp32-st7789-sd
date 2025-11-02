@@ -156,6 +156,9 @@ void app_main(void)
     // 初始化ST7789显示屏
     ESP_LOGI(TAG, "Initializing ST7789 display...");
 
+    // 设置SPI时钟速度 (在spi_master_init之前调用)
+    spi_clock_speed(TFT_SPI_CLOCK_HZ);
+
     // 初始化SPI和ST7789
     spi_master_init(&tft_dev, TFT_MOSI_PIN, TFT_SCLK_PIN,
                     TFT_CS_PIN == GPIO_NUM_NC ? -1 : TFT_CS_PIN,
@@ -166,7 +169,7 @@ void app_main(void)
     // 初始化LCD,240x240屏幕无需偏移量
     lcdInit(&tft_dev, TFT_WIDTH, TFT_HEIGHT, 0, 0);
 
-    ESP_LOGI(TAG, "ST7789 initialized successfully");
+    ESP_LOGI(TAG, "ST7789 initialized successfully at %d MHz", TFT_SPI_CLOCK_HZ / 1000000);
 
     // 显示初始化信息
     ESP_LOGI(TAG, "Displaying initialization message...");

@@ -29,7 +29,7 @@
 
 // SPI总线配置
 #define TFT_SPI_HOST        SPI2_HOST
-#define TFT_SPI_CLOCK_HZ    (26 * 1000 * 1000)  // 26MHz (ESP32最大支持26.67MHz)
+#define TFT_SPI_CLOCK_HZ    (60 * 1000 * 1000)  // 40MHz (ST7789支持最高80MHz,ESP32推荐40MHz)
 
 // 屏幕分辨率
 #define TFT_WIDTH           240

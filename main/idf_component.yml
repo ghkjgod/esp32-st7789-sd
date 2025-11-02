@@ -1,5 +1,4 @@
 dependencies:
   espressif/led_strip: "^3.0.0"
   nopnop2002/st7789:
-    path: components/st7789/
-    git: https://github.com/nopnop2002/esp-idf-st7789.git
+    override_path: "../managed_components/nopnop2002__st7789"

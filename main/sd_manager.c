@@ -64,7 +64,7 @@ esp_err_t sd_manager_init(sd_manager_t *manager, const sd_manager_config_t *conf
     // SPI总线配置 - 使用8MHz工作频率（平衡速度和稳定性）
     sdmmc_host_t host = SDSPI_HOST_DEFAULT();
     host.slot = config->spi_host;
-    host.max_freq_khz = 8000;  // 8MHz工作频率
+    host.max_freq_khz = 9000;  // 8MHz工作频率
     host.command_timeout_ms = 2000;  // 增加超时时间
 
     ESP_LOGI(TAG, "Using SD card frequency: %d kHz", host.max_freq_khz);
