@@ -34,12 +34,16 @@ esp_err_t sd_manager_init(sd_manager_t *manager, const sd_manager_config_t *conf
 
     sdmmc_card_t *card;
 
-    // SPI总线配置
-    sdmmc_host_t host = SDSPI_HOST_DEFAULT();
-    host.slot = config->spi_host;
-    // 使用较低的频率以提高兼容性（10MHz）
-    host.max_freq_khz = 10000;
+    // 配置GPIO上拉（必须在SPI初始化之前）
+    gpio_set_pull_mode(config->mosi_pin, GPIO_PULLUP_ONLY);
+    gpio_set_pull_mode(config->miso_pin, GPIO_PULLUP_ONLY);
+    gpio_set_pull_mode(config->sclk_pin, GPIO_PULLUP_ONLY);
+    gpio_set_pull_mode(config->cs_pin, GPIO_PULLUP_ONLY);
 
+    // 等待GPIO稳定
+    vTaskDelay(pdMS_TO_TICKS(100));
+
+    // SPI总线配置
     spi_bus_config_t bus_cfg = {
         .mosi_io_num = config->mosi_pin,
         .miso_io_num = config->miso_pin,
@@ -57,16 +61,18 @@ esp_err_t sd_manager_init(sd_manager_t *manager, const sd_manager_config_t *conf
         return ret;
     }
 
+    // SPI总线配置 - 使用8MHz工作频率（平衡速度和稳定性）
+    sdmmc_host_t host = SDSPI_HOST_DEFAULT();
+    host.slot = config->spi_host;
+    host.max_freq_khz = 8000;  // 8MHz工作频率
+    host.command_timeout_ms = 2000;  // 增加超时时间
+
+    ESP_LOGI(TAG, "Using SD card frequency: %d kHz", host.max_freq_khz);
+
     // SD卡槽配置
     sdspi_device_config_t slot_config = SDSPI_DEVICE_CONFIG_DEFAULT();
     slot_config.gpio_cs = config->cs_pin;
     slot_config.host_id = config->spi_host;
-
-    // 配置GPIO上拉（对SD卡很重要）
-    gpio_set_pull_mode(config->mosi_pin, GPIO_PULLUP_ONLY);
-    gpio_set_pull_mode(config->miso_pin, GPIO_PULLUP_ONLY);
-    gpio_set_pull_mode(config->sclk_pin, GPIO_PULLUP_ONLY);
-    gpio_set_pull_mode(config->cs_pin, GPIO_PULLUP_ONLY);
     
     // 挂载文件系统
     ret = esp_vfs_fat_sdspi_mount(manager->mount_point, &host, &slot_config, &mount_config, &card);
