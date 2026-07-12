@@ -212,13 +212,13 @@ esptool.py -p COM3 write_flash @build/flash_args
 4. 查看日志中的具体错误信息
 
 ### 编译错误
-1. 确认ESP-IDF版本为v5.0+
+1. 确认ESP-IDF版本为v6.0.1+
 2. 检查所有依赖是否安装
 3. 清理构建目录后重新编译：`.\build.ps1 clean`
 
 ## 依赖
 
-- ESP-IDF v5.5
+- ESP-IDF v6.0.1
 - ESP32 (非S2/S3/C3)
 - ST7789 TFT显示屏 (240x240)
 - SD卡模块 (SPI接口)

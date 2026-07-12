@@ -1,5 +1,5 @@
 # ESP32 ST7789 + SD Card Demo 编译脚本
-# 基于ESP-IDF v5.5
+# 基于ESP-IDF v6.0.1
 
 Write-Host "========================================" -ForegroundColor Cyan
 Write-Host "ESP32 ST7789 + SD Card Demo" -ForegroundColor Cyan
@@ -7,15 +7,18 @@ Write-Host "========================================" -ForegroundColor Cyan
 Write-Host ""
 
 # 设置ESP-IDF环境变量
-$env:IDF_PATH = "d:\workspace\esp\v5.5\esp-idf"
-$env:IDF_TOOLS_PATH = "d:\workspace\idftools"
-$env:PYTHON = "d:\workspace\idftools\python_env\idf5.5_py3.11_env\Scripts\python.exe"
-$env:PYTHONPATH = "d:\workspace\esp\v5.5\esp-idf\tools"
+$env:IDF_PATH = "D:\workspace\esp\v6.0.1\esp-idf"
+$env:IDF_TOOLS_PATH = "C:\Espressif\tools"
+$env:IDF_PYTHON_ENV_PATH = "C:\Espressif\tools\python\v6.0.1\venv"
+$env:ESP_ROM_ELF_DIR = "C:\Espressif\tools\esp-rom-elfs\20241011/"
+$env:IDF_CCACHE_ENABLE = "1"
+$env:PYTHON = "C:\Espressif\tools\python\v6.0.1\venv\Scripts\python.exe"
+$env:PYTHONPATH = "D:\workspace\esp\v6.0.1\esp-idf\tools"
 
 # 工具路径
-$cmake_path = "d:\workspace\idftools\tools\cmake\3.30.2\bin\cmake.exe"
-$ninja_path = "d:\workspace\idftools\tools\ninja\1.12.1\ninja.exe"
-$gcc_path = "d:\workspace\idftools\tools\xtensa-esp-elf\esp-14.2.0_20241119\xtensa-esp-elf\bin\xtensa-esp32-elf-gcc.exe"
+$cmake_path = "C:\Espressif\tools\cmake\4.0.3\bin\cmake.exe"
+$ninja_path = "C:\Espressif\tools\ninja\1.12.1\ninja.exe"
+$gcc_path = "C:\Espressif\tools\xtensa-esp-elf\esp-15.2.0_20251204\xtensa-esp-elf\bin\xtensa-esp32-elf-gcc.exe"
 
 # Check tools
 Write-Host "Checking build tools..." -ForegroundColor Yellow
@@ -62,7 +65,7 @@ Write-Host "  SD:  MOSI=13 MISO=12 SCLK=14 CS=15" -ForegroundColor White
 Write-Host ""
 
 # 添加工具到PATH
-$env:PATH = "d:\workspace\idftools\tools\ninja\1.12.1;d:\workspace\idftools\tools\xtensa-esp-elf\esp-14.2.0_20241119\xtensa-esp-elf\bin;d:\workspace\idftools\tools\cmake\3.30.2\bin;$env:PATH"
+$env:PATH = "C:\Espressif\tools\ccache\4.12.1\ccache-4.12.1-windows-x86_64;C:\Espressif\tools\cmake\4.0.3\bin;C:\Espressif\tools\ninja\1.12.1;C:\Espressif\tools\xtensa-esp-elf\esp-15.2.0_20251204\xtensa-esp-elf\bin;C:\Espressif\tools\xtensa-esp-elf\esp-15.2.0_20251204\xtensa-esp-elf\xtensa-esp-elf\bin;C:\Espressif\tools\xtensa-esp-elf-gdb\16.3_20250913\xtensa-esp-elf-gdb\bin;C:\Espressif\tools\esp32ulp-elf\2.38_20240113\esp32ulp-elf\bin;C:\Espressif\tools\esp32ulp-elf\2.38_20240113\esp32ulp-elf\esp32ulp-elf\bin;C:\Espressif\tools\idf-exe\1.0.3;C:\Espressif\tools\python\v6.0.1\venv\Scripts;$env:PATH"
 
 # Clean old build (optional)
 if ($args -contains "clean") {
@@ -98,7 +101,7 @@ if ($LASTEXITCODE -eq 0) {
     Write-Host "========================================" -ForegroundColor Green
     Write-Host ""
     Write-Host "Flash command:" -ForegroundColor Yellow
-    Write-Host "  esptool.py -p COM3 write_flash @build/flash_args" -ForegroundColor White
+    Write-Host "  .\flash.ps1 COM3" -ForegroundColor White
     Write-Host ""
 } else {
     Write-Host ""
@@ -109,4 +112,3 @@ if ($LASTEXITCODE -eq 0) {
 }
 
 exit $LASTEXITCODE
-

@@ -17,8 +17,8 @@ Write-Host "Press Ctrl+C to exit" -ForegroundColor Gray
 Write-Host "========================================" -ForegroundColor Cyan
 Write-Host ""
 
-# ESP-IDF Python environment
-$PYTHON = "d:\workspace\idftools\python_env\idf5.5_py3.11_env\Scripts\python.exe"
+# ESP-IDF Python environment (v6.0.1)
+$PYTHON = "C:\Espressif\tools\python\v6.0.1\venv\Scripts\python.exe"
 
 # Run serial monitor
 & $PYTHON -m serial.tools.miniterm $Port $BaudRate --eol LF --raw
