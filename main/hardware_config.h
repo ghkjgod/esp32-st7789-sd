@@ -29,11 +29,16 @@
 
 // SPI总线配置
 #define TFT_SPI_HOST        SPI2_HOST
-#define TFT_SPI_CLOCK_HZ    (60 * 1000 * 1000)  // 40MHz (ST7789支持最高80MHz,ESP32推荐40MHz)
+#define TFT_SPI_CLOCK_HZ    (60 * 1000 * 1000)  // 60 MHz; lower this if wiring is unstable
 
 // 屏幕分辨率
 #define TFT_WIDTH           240
 #define TFT_HEIGHT          240
+
+// Keep the controller in this module's native scan mode. Hardware MADCTL
+// rotation exposes the ST7789's hidden 80 GRAM rows and splits the image.
+#define TFT_MADCTL_VALUE          0x00
+#define TFT_SOFTWARE_ROTATE_180   1
 
 // ==================== SD卡模块配置 ====================
 // SD卡使用独立的SPI引脚，不与TFT共用

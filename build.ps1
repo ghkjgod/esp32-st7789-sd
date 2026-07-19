@@ -1,8 +1,8 @@
-# ESP32 ST7789 + SD Card Demo 编译脚本
+# ESP32 ST7789 Wi-Fi Radar 编译脚本
 # 基于ESP-IDF v6.0.1
 
 Write-Host "========================================" -ForegroundColor Cyan
-Write-Host "ESP32 ST7789 + SD Card Demo" -ForegroundColor Cyan
+Write-Host "ESP32 ST7789 Wi-Fi Radar" -ForegroundColor Cyan
 Write-Host "========================================" -ForegroundColor Cyan
 Write-Host ""
 
@@ -61,7 +61,6 @@ if (!$tools_ok) {
 Write-Host ""
 Write-Host "Hardware Config:" -ForegroundColor Yellow
 Write-Host "  TFT: MOSI=23 SCLK=18 CS=NC DC=5 RST=4 BL=22" -ForegroundColor White
-Write-Host "  SD:  MOSI=13 MISO=12 SCLK=14 CS=15" -ForegroundColor White
 Write-Host ""
 
 # 添加工具到PATH
@@ -101,7 +100,7 @@ if ($LASTEXITCODE -eq 0) {
     Write-Host "========================================" -ForegroundColor Green
     Write-Host ""
     Write-Host "Flash command:" -ForegroundColor Yellow
-    Write-Host "  .\flash.ps1 COM3" -ForegroundColor White
+    Write-Host "  .\flash.ps1 COM_PORT" -ForegroundColor White
     Write-Host ""
 } else {
     Write-Host ""

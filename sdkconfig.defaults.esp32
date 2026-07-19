@@ -1,1 +1,1 @@
-CONFIG_BLINK_GPIO=5
+# Target-specific Wi-Fi radar settings can be added here.
