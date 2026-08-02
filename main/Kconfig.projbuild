@@ -21,4 +21,27 @@ menu "Wi-Fi Radar Configuration"
         help
             Higher values make the sweep smoother but increase display traffic.
 
+    config WIFI_RADAR_PAGE_INTERVAL_SECONDS
+        int "Seconds before switching pages"
+        range 3 60
+        default 8
+        help
+            Automatically alternate between Wi-Fi Radar and Channel Load.
+
+    config WIFI_RADAR_MODERATE_THRESHOLD
+        int "Moderate channel load threshold"
+        range 1 98
+        default 35
+        help
+            Scores below this value are shown in green; scores from this
+            value up to the busy threshold are shown in yellow.
+
+    config WIFI_RADAR_BUSY_THRESHOLD
+        int "Busy channel load threshold"
+        range 2 99
+        default 65
+        help
+            Scores at or above this value are shown in red. Keep this value
+            higher than the moderate threshold.
+
 endmenu
